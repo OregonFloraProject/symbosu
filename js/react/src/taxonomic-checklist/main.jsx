@@ -318,6 +318,9 @@ function TaxonomicChecklist({ clientRoot }) {
                   1994; it involved many contributing taxonomists (most of whom volunteered their expertise), as well
                   as volunteers, student workers, and OregonFlora staff.
                 </p>
+                <p>
+                  The Oregon State University Herbarium was a primary resource for our original checklist taxonomists, who extensively examined and annotated the collections to form an initial list of Oregon taxa. They also surveyed floras of our region to find alternative names in use (synonyms or misapplied names), reviewed taxonomic publications, and scanned scientific literature for confirmed vouchers housed in other herbaria.
+                </p>
                 <h2>
                   What’s the difference between the Checklist and <em>Flora of Oregon</em>?
                 </h2>
