@@ -271,7 +271,7 @@ function TaxonomicChecklist({ clientRoot }) {
                     </li>
                     <li>The herbarium which houses a primary confirmed voucher specimen</li>
                     <li>The year the taxon was most recently collected</li>
-                    <li>Citations in local floras for each taxon</li>
+                    <li>Citations in local floras for each taxon, and other pertinent references</li>
                     <li>Excluded names and their synonyms</li>
                   </ul>
                 </div>
