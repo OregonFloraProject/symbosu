@@ -1422,6 +1422,7 @@ img {
 
       .slick-next,
       .slick-prev {
+        z-index: 1;
         &:before {
           color: white !important;
         }
@@ -1460,10 +1461,10 @@ img {
       }
       @media screen and (max-width: 580px) {
         .slick-prev {
-          left: -30px;
+          left: -20px;
         }
         .slick-next {
-          right: -30px;
+          right: -20px;
         }
       }
       .slick-slide {
@@ -1521,7 +1522,7 @@ img {
             .search-explain {
               font-size: 1.5rem;
               line-height: 1.7rem;
-              width: 400px;
+              max-width: 400px;
               text-align: left;
               margin: 15px 0 35px 0;
             }
