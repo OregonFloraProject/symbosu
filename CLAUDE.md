@@ -43,8 +43,8 @@ Respond as a professor teaching an undergraduate student.
 
 Keep this section current (Claude maintains it; see the exception above), so the next session can pick up cold.
 
-- **Last updated:** 2026-12-09
-- **Checked-out branch:** `dev` (after the wrap-up steps on 2026-12-09). The local `feature/header-logo` branch is merged and can be deleted with `git branch -d`.
+- **Last updated:** 2026-12-12
+- **Checked-out branch:** `dev`, in sync with `origin/dev` at `cf00dff` (2026-12-09). Merged feature branches are deleted locally.
 - **Current state:**
   - Merged into `dev`: color palette (PR #1, plan `261122-color-palette`), CLAUDE.md handoff (PR #2), gray-tinted lichen spore header photo (plan `261126-palette-images`), placeholder Lichen Conservation Alliance header logo (`feature/header-logo`): `images/header/logo-tall.png` (174x244) and `logo-wide.png` (174x100, made with PHP GD from `C:\Users\balde\Pictures\Logo_temp.png`).
   - Merged into `dev`: PR #5, mobile home-page overflow fix in `js/react/src/less/theme.less` (commit `9135bcd`; no plan folder). (PR #37 was opened by mistake on the upstream `symbosu` repo, because GitHub defaults a fork's PR base to its parent; it is now closed. When opening a PR, set base repository to `ebalderas1/symblca`.)
@@ -52,10 +52,10 @@ Keep this section current (Claude maintains it; see the exception above), so the
     - **Rare Lichens:** only the visible `title` of key `tools` changed from 'Explore'. Keys are kept because `profile` is looked up by key.
     - **Publications hidden:** the entry has `hidden: true`, and the render loop filters it out (`Object.keys(this.state.dropdowns).filter(...)`, the same loop for desktop and mobile). Delete that line to bring the tab back. The pages stay reachable by URL.
     - **Initiatives:** a placeholder tab (`children: []`), first in `DROPDOWNS`, because object key order sets tab order. `HeaderDropdown` renders `.dropdown-menu` only when `React.Children.count(props.children) > 0`, so an empty tab opens nothing. The caret still shows, because the mobile LESS styles hang off `.dropdown-toggle`.
-    - The links under Rare Lichens are unchanged (Mapping, Identify Plants, …); they may need rethinking later. It fixes mobile home-page horizontal overflow in `js/react/src/less/theme.less` (home section). The carousel's next arrow at `right: -30px` (inside the `max-width: 580px` media query) stuck 10px past a 375px screen; the arrow offsets are now `-20px`, matching the `.container` padding. The home `.slick-prev`/`.slick-next` also get `z-index: 1`: the left arrow comes before `.slick-list` in the DOM, so it painted behind the link cards. `.search-explain` changed from `width: 400px` to `max-width: 400px`. Verified in DevTools at 375px: page width = viewport, no elements past the edge.
-- **Uncommitted:** `includes/donationButton.php` and `includes/minimalheader.php` are untracked; they're mine and stay out of all commits.
+    - The links under Rare Lichens are unchanged (Mapping, Identify Plants, …); they may need rethinking later.
+  - PR #5 details (mobile overflow, `theme.less` home section): the carousel's next arrow at `right: -30px` (inside the `max-width: 580px` media query) stuck 10px past a 375px screen; the arrow offsets are now `-20px`, matching the `.container` padding. The home `.slick-prev`/`.slick-next` also get `z-index: 1`: the left arrow comes before `.slick-list` in the DOM, so it painted behind the link cards. `.search-explain` changed from `width: 400px` to `max-width: 400px`. Verified in DevTools at 375px: page width = viewport, no elements past the edge.
+- **Uncommitted (checked 2026-12-12):** `includes/donationButton.php` and `includes/minimalheader.php` are untracked; they're mine and stay out of all commits. Unstaged: `CLAUDE.md` (Handoff edits) and `docs/agent-docs/plans/261126-palette-images/PLAN.md` (2 lines; this was the file that blocked the 2026-12-09 rebase; `package-lock.json` is clean). The PLAN.md diff was reviewed on 2026-12-12. It's an intentional close-out ("complete and merged into `dev`", "Next step: none; plan closed"). In progress: committing both docs files on branch `docs/handoff-cleanup` and opening a PR into `ebalderas1/symblca` `dev`. (A stray `tatus --short` file, accidentally saved from the `less` pager on 2026-11-26, was deleted on 2026-12-12.)
 - **Next up (ideas, not started):**
-  - If not done at the end of 2026-12-09: `npm run build` and `git branch -d feature/nav-tab-names`.
   - Add links to the Initiatives tab once its pages exist.
   - Replace the placeholder logo with the final one, ideally with a real wide/small version for the 87x50 slot.
   - After the final logo is in, `git rm` the unused `images/header/oregonflora-logo*.png`.
