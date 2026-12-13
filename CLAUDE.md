@@ -43,8 +43,8 @@ Respond as a professor teaching an undergraduate student.
 
 Keep this section current (Claude maintains it; see the exception above), so the next session can pick up cold.
 
-- **Last updated:** 2026-12-12
-- **Checked-out branch:** `dev`, in sync with `origin/dev` at `f5b70bd` (merge of the banner-photos PR; checked from `.git` refs on 2026-12-12).
+- **Last updated:** 2026-12-13
+- **Checked-out branch:** `dev`, in sync with `origin/dev` at `d308ae7` (merge of PR #11, the handoff PR; checked from `.git` refs on 2026-12-13). `dev` is the only local branch; the stale merged branches are already deleted.
 - **Current state:**
   - Merged into `dev`: color palette (PR #1, plan `261122-color-palette`), CLAUDE.md handoff (PR #2), gray-tinted lichen spore header photo (plan `261126-palette-images`), placeholder Lichen Conservation Alliance header logo (`feature/header-logo`): `images/header/logo-tall.png` (174x244) and `logo-wide.png` (174x100, made with PHP GD from `C:\Users\balde\Pictures\Logo_temp.png`).
   - Merged into `dev`: PR #5, mobile home-page overflow fix in `js/react/src/less/theme.less` (commit `9135bcd`; no plan folder). (PR #37 was opened by mistake on the upstream `symbosu` repo, because GitHub defaults a fork's PR base to its parent; it is now closed. When opening a PR, set base repository to `ebalderas1/symblca`.)
@@ -64,10 +64,11 @@ Keep this section current (Claude maintains it; see the exception above), so the
     - **Images:** `images/header/banner-initiatives.jpg`, `banner-about.jpg`, `banner-rare.jpg`, each 2000x400 at 77–107 KB. They were made by `~/make-banners.php` (PHP GD, outside the repo) from the originals in `C:\Users\balde\Pictures\LCA website\`: a 5:1 crop at full width (top y = 680 / 130 / 510), a 35% black overlay, JPG q80. To re-crop, change the y value and rerun with `php -d memory_limit=512M`.
     - **Classes:** `theme.less` `.info-page #titlebackground` has `.title-initiatives`, `.title-about`, and `.title-rare` → `banner-*.jpg`, all `background-position: center`. Initiatives uses `title-initiatives`; Mission, Contact and Partners use `title-about`; Jobs stays on `title-leaf` (`h1leaf.png`).
     - **Rare:** "Rare Plants" (`pages/rare-plant-guide.php`) redirects to `rare/index.php` while `$RPG_FLAG = 1` (`config/symbini.php:171`). So the live banner is `#infographic-dropdown` at `rare.less:53`; the policy page banner is at `rare.less:212`. Both now use `banner-rare.jpg`. Garden's `#infographic-dropdown` comes from `garden.less` and is unchanged.
-- **Uncommitted:** `includes/donationButton.php` and `includes/minimalheader.php` are untracked; they're mine and stay out of all commits. At the 2026-12-12 wrap-up, Claude recommended committing this Handoff on `docs/handoff-2026-12-12` with a PR, to start the next session clean. If `git status` still shows `M CLAUDE.md`, that didn't happen; fold it into the next commit.
-- **Start of next session:**
-  1. Ask the user to run `git status --short` and `git --no-pager log --oneline -1` in `~/symblca`. Expect only the two `?? includes/` files, and `(HEAD -> dev, origin/dev)` on one line. If the PR for the Handoff branch was merged but not pulled, have them `git pull` first and confirm `Fast-forward`.
-  2. Suggested first task: a small `chore/cleanup` branch that removes the unused images (`home.jpg`, `h1casrub2.jpg`, after a search shows no references) and fixes the `darkgreen` banner fallback.
+- **Uncommitted:** `includes/donationButton.php` and `includes/minimalheader.php` are untracked; they're mine and stay out of all commits. This Handoff edit (2026-12-13) makes `CLAUDE.md` dirty; fold it into the `chore/cleanup` commit.
+- **In review (2026-12-13): `chore/cleanup`** (committed, pushed and PR opened, unless `git status` says otherwise):
+  - Removed with `git rm`: `images/home.jpg`, `images/header/h1casrub2.jpg`, `images/header/h1calcox2.jpg` (about 2.7 MB; a search found no references). Kept `h1redberry.png`/`h1blueberry.png`, which `store.php`, `volunteer.php`, `links.php`, `tutorials.php`, `newsletters.jsx` and `whatsnew.jsx` still use, and `h1publications.jpg`.
+  - `theme.less`: both `#titlebackground` fallbacks (`.page-header` line 434 and `.info-page` line 489) changed from `darkgreen` to `@neutral-mid`. Verified in DevTools on Mission: with `background-image` unticked, the banner is gray `#5c5c5c`.
+  - After merge: `git switch dev`, `git pull` (confirm `Fast-forward`), `git branch -d chore/cleanup`.
 - **Learned (2026-12-12):**
   - Before restyling a page, confirm which file actually renders it: check the address bar after clicking, and look for redirects and feature flags such as `$RPG_FLAG`.
   - After `git pull`, read the output: it must say `Fast-forward` (or list files). A silently skipped pull left local `dev` at `cf00dff`; the next feature branch then started from it, and its PR conflicted on `CLAUDE.md`. The fix was `git merge origin/dev` on the branch plus `git checkout --ours CLAUDE.md`.
@@ -78,8 +79,5 @@ Keep this section current (Claude maintains it; see the exception above), so the
   - Replace the placeholder logo with the final one, ideally with a real wide/small version for the 87x50 slot.
   - After the final logo is in, `git rm` the unused `images/header/oregonflora-logo*.png`.
   - Replace remaining green image assets (magnifier icons, garden view-toggle icons); deferred by choice.
-  - Remove the unused `images/home.jpg`. Also now unused after the banner work: `images/header/h1casrub2.jpg` (1.2 MB; only `h1leaf.png` is still referenced, by `jobs.php`'s `title-leaf`). Check `h1redberry`/`h1blueberry`/`h1calcox2` too.
-  - The `.info-page #titlebackground` fallback `background-color: darkgreen` (`theme.less` around line 489) is a palette leftover.
   - Look at `--oregonflora-light-green` in `css/symbiota/customizations.css` (lines 48, 228): a hue-named CSS variable in the Symbiota stylesheet.
-  - Delete stale local branches that are already merged (checked 2026-12-12): `chore/claude-handoff`, `feature/color-palette`, `feature/palette-images`. Use `git branch -d` (the safe delete).
 - **Open questions:** none.
