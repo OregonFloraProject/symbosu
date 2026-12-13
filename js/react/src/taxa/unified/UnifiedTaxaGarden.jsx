@@ -177,7 +177,7 @@ function UnifiedTaxaGarden({ tid, defaultTitle, clientRoot }) {
           <SidebarSection title="Highlights" items={view.highlights} variant="rare" />
           {nativeGroups.length > 0 && (
             <div className={'mb-4 sidebar-canned'}>
-              <h3 className="text-light-green font-weight-bold mb-1">Native plant groups</h3>
+              <h3 className="text-heading font-weight-bold mb-1">Native plant groups</h3>
               <p>
                 Containing <strong>{view.vernacularNames[0]}:</strong>
               </p>

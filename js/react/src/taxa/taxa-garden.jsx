@@ -258,7 +258,7 @@ class TaxaApp extends React.Component {
             <SideBarSection title="Highlights" items={this.state.highlights} />
             {this.state.nativeGroups.length > 0 && (
               <div className={'mb-4 sidebar-canned'}>
-                <h3 className="text-light-green font-weight-bold mb-1">Native plant groups</h3>
+                <h3 className="text-heading font-weight-bold mb-1">Native plant groups</h3>
                 <p>
                   Containing <strong>{this.state.vernacularNames[0]}:</strong>
                 </p>
