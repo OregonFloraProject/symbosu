@@ -14,7 +14,7 @@ header( "Content-Type: text/html; charset=" . $charset );
 <body>
 <?php include("$SERVER_ROOT/header.php"); ?>
 <div class="info-page">
-    <section id="titlebackground" class="title-leaf">
+    <section id="titlebackground" class="title-initiatives">
         <div class="inner-content">
             <h1>Our Initiatives</h1>
         </div>

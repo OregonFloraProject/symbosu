@@ -26,7 +26,7 @@ function obfuscate($email) {
   include("$SERVER_ROOT/header.php");
 ?>
 <div class="info-page">
-    <section id="titlebackground" class="title-leaf">
+    <section id="titlebackground" class="title-about">
         <!-- if you need a full width column, just put it outside of .inner-content -->
         <!-- .inner-content makes a column max width 1100px, centered in the viewport -->
         <div class="inner-content">

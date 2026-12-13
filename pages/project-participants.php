@@ -61,7 +61,7 @@ function obfuscate($email) {
 ?>
 
 <div class="info-page">
-    <section id="titlebackground" class="title-leaf">
+    <section id="titlebackground" class="title-about">
         <div class="inner-content">
             <h1>Partners</h1>
         </div>
