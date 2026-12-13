@@ -15,7 +15,7 @@ function MapItem(props) {
 
   return (
     <div className={'sidebar-section mb-5 distribution'}>
-      <h3 className="text-light-green font-weight-bold mb-3">Distribution</h3>
+      <h3 className="text-heading font-weight-bold mb-3">Distribution</h3>
       <div className={'dashed-border pt-0 map-overlay-container'}>
         <a className="map-link" onClick={onClickHandler}>
           <img src={mapImage} alt={props.title} />

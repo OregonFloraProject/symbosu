@@ -74,7 +74,7 @@ function ImageGallery(props) {
 
   return (
     <div ref={galleryRef} className="mt-4 dashed-border taxa-slideshows">
-      <h3 className="text-light-green font-weight-bold mt-2">{props.title}</h3>
+      <h3 className="text-heading font-weight-bold mt-2">{props.title}</h3>
       {totalCount > 0 ? <>
         <div className={collapsed ? "slider-wrapper" : ""} style={{ display: 'flex', flexDirection: 'row', flexWrap: collapsed ? 'nowrap' : 'wrap' }}>
           {/* Slice from current page start, show preview row when collapsed */}

@@ -114,7 +114,7 @@ function SideBarSection(props) {
 
   return (
     <div className={'sidebar-section mb-4 ' + (itemKeys.length > 0 ? '' : 'd-none')}>
-      <h3 className="text-light-green font-weight-bold mb-3">{props.title}</h3>
+      <h3 className="text-heading font-weight-bold mb-3">{props.title}</h3>
       {itemKeys.map((key) => {
         const val = props.items[key];
         if (key === 'Related') {

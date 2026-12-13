@@ -98,7 +98,7 @@ export class TaxaChooser extends React.Component {
 
             {res.spp.length > 0 && (
               <div className="mt-4 dashed-border" id="subspecies">
-                <h3 className="text-light-green font-weight-bold mt-2">Species, subspecies and varieties</h3>
+                <h3 className="text-heading font-weight-bold mt-2">Species, subspecies and varieties</h3>
                 <div className="spp-wrapper search-result-grid">
                   {res.spp.map((spp) => {
                     return <SppItem item={spp} key={spp.tid} clientRoot={this.props.clientRoot} />;
@@ -229,7 +229,7 @@ export class TaxaDetail extends React.Component {
 
             {ambiguousTaxon && (
               <div className="mb-4" id="subspecies">
-                <h3 className="text-light-green font-weight-bold mt-2">Accepted {taxonWord}</h3>
+                <h3 className="text-heading font-weight-bold mt-2">Accepted {taxonWord}</h3>
                 <div className="spp-wrapper search-result-grid">
                   {res.acceptedSynonyms.map((spp) => {
                     return <SppItem item={spp} key={spp.tid} clientRoot={this.props.clientRoot} />;
@@ -251,7 +251,7 @@ export class TaxaDetail extends React.Component {
 
             {res.spp.length > 0 && (
               <div className="mt-4 dashed-border" id="subspecies">
-                <h3 className="text-light-green font-weight-bold mt-2">Subspecies and varieties</h3>
+                <h3 className="text-heading font-weight-bold mt-2">Subspecies and varieties</h3>
                 <div className="spp-wrapper search-result-grid">
                   {res.spp.map((spp) => {
                     return <SppItem item={spp} key={spp.tid} clientRoot={this.props.clientRoot} />;

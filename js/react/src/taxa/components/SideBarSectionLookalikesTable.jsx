@@ -24,7 +24,7 @@ function SideBarSectionLookalikesTable(props) {
   const { items, clientRoot } = props;
   return (
     <div className={'sidebar-section mb-4 ' + (items.length > 0 ? '' : 'd-none')}>
-      <h3 className="text-light-green font-weight-bold mb-3">{props.title}</h3>
+      <h3 className="text-heading font-weight-bold mb-3">{props.title}</h3>
       <LookalikesTableRow isHeader keyName="Taxon" value="Differs from featured plant by" />
       {items.map(({ tidassociate, sciname, notes }) => (
         <LookalikesTableRow

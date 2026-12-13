@@ -229,7 +229,7 @@ function SidebarSection(props) {
 
   return (
     <div className={wrapperClass}>
-      <h3 className="text-light-green font-weight-bold mb-3">{props.title}</h3>
+      <h3 className="text-heading font-weight-bold mb-3">{props.title}</h3>
       {itemKeys.map((key) => {
         const val = props.items[key];
         if (key === 'Related') {
