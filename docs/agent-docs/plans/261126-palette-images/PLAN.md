@@ -26,8 +26,8 @@ Scope confirmed with user (2026-11-26): header photo only. Magnifier icons, grid
 
 - Last session: 2026-11-26
 - Branch: `feature/palette-images` (from `dev`, which includes the PR #1 palette)
-- Current state: complete. T1-T3 done and signed off; header shows the gray-tinted lichen spore photo; old `OF-Header_May8*.png` images deleted.
-- Next step: push `feature/palette-images` and open a PR into `dev`.
+- Current state: complete and merged into `dev`. T1-T3 done and signed off; header shows the gray-tinted lichen spore photo; old `OF-Header_May8*.png` images deleted.
+- Next step: none; plan closed.
 - Open questions: none.
 - Learned:
   - Source photo is only 232x911; rotated 90° to fit the band. Use a higher-res original if available.
