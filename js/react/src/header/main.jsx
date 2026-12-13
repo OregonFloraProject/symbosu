@@ -20,7 +20,8 @@ const DROPDOWNS = [
 const DROPDOWNS = {
   initiatives: {
     title: 'Initiatives',
-    children: [], // placeholder: no links yet
+    href: '/pages/initiatives.php', // direct link: no dropdown menu
+    children: [], // keep: componentDidMount loops over every entry's children
   },
   tools: {
     title: 'Rare Lichens',
@@ -103,6 +104,15 @@ function HeaderDropdownItem(props) {
     <a className={'dropdown-item' + props.classes} rel="external" href={props.href} tabIndex={0}>
       {props.title}
     </a>
+  );
+}
+function HeaderLink(props) {
+  return (
+    <li className="nav-item">
+      <a className={'nav-link header-link' + props.classes} rel="external" href={props.href}>
+        {props.title}
+      </a>
+    </li>
   );
 }
 
@@ -223,6 +233,12 @@ class HeaderApp extends React.Component {
     }
     Object.entries(dropdowns).map(([key]) => {
       dropdowns[key]['currentAncestor'] = false;
+      if (dropdowns[key].href) {
+        dropdowns[key].href = this.props.clientRoot + dropdowns[key].href;
+        if (dropdowns[key].href.indexOf(this.props.currentPage) == 0) {
+          dropdowns[key]['currentAncestor'] = true;
+        }
+      }
       Object.entries(dropdowns[key].children).map(([ckey]) => {
         dropdowns[key].children[ckey]['currentPage'] = false;
         dropdowns[key].children[ckey].href = this.props.clientRoot + dropdowns[key].children[ckey].href;
@@ -340,6 +356,16 @@ class HeaderApp extends React.Component {
                     let currentParent = this.state.dropdowns[key].currentAncestor
                       ? ' current-page current-ancestor'
                       : '';
+                  if (this.state.dropdowns[key].href) {
+                    return (
+                        <HeaderLink
+                          key={key}
+                          title={this.state.dropdowns[key].title}
+                          href={this.state.dropdowns[key].href}
+                          classes={currentParent}
+                        />
+                      );
+                    }
                     return (
                       <HeaderDropdown key={key} title={this.state.dropdowns[key].title} classes={currentParent}>
                         {this.state.dropdowns[key].children.map((dropDownChildData) => {
