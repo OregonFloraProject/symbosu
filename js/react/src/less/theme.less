@@ -1197,12 +1197,24 @@ img {
           vertical-align: top;
         }
       }
-      img.vouchers {
+      // Keep the figure and legend on one side
+      figure.voucher {
         float: left;
         width: 60%;
-        height: auto;
         padding-right: 5%;
         padding-bottom: 5%;
+        img.vouchers {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+        figcaption {
+          padding-right: 0;
+          div {
+            flex-basis: 100%;
+            padding: 0.5rem 7% 0;
+          }
+        }
       }
       figcaption {
         display: flex;
