@@ -257,7 +257,7 @@ function TaxonomicChecklist({ clientRoot }) {
                     </li>
                   </ul>
                 </div>
-                <div className="inset reports">
+                <div className="inset access">
                   <h3>Plant Family Reports</h3>
                   <p>
                     A family reports list each Oregon taxon in that family, evidence supporting its occurrence in
@@ -322,7 +322,7 @@ function TaxonomicChecklist({ clientRoot }) {
                   The Oregon State University Herbarium was a primary resource for our original checklist taxonomists, who extensively examined and annotated the collections to form an initial list of Oregon taxa. They also surveyed floras of our region to find alternative names in use (synonyms or misapplied names), reviewed taxonomic publications, and scanned scientific literature for confirmed vouchers housed in other herbaria.
                 </p>
                 <h2>
-                  What’s the difference between the Checklist and <em>Flora of Oregon</em>?
+                  What differs between the taxa recognized in the Checklist and <em>Flora of Oregon</em>?
                 </h2>
                 <figure>
                   <img
@@ -330,27 +330,29 @@ function TaxonomicChecklist({ clientRoot }) {
                     alt="comparing the OregonFlora checklist against the Flora of Oregon printed volumes"
                   />
                   <figcaption>
-                    <div>All Oregon taxa growing in the wild: native, naturalized, not naturalized (exotic), sporadic </div>
-                    <div>All Oregon taxa from the Checklist that are native or naturalized</div>
+                    <div>Documentation of all Oregon taxa growing in the wild: native, naturalized, not naturalized (exotic), sporadic</div>
+                    <div>Detailed information for all Oregon taxa from the Checklist that are native or naturalized</div>
                   </figcaption>
                 </figure>
                 <p>
-                  The <em>Flora of Oregon</em> recognizes 4,790 taxa (distinct vascular plants) that grow in our state in
-                  the wild and without cultivation. We estimate 4,380 taxa will have detailed descriptions once{' '}
+                  The Checklist recognizes 4,877 taxa (distinct vascular plants) that grow in our state in the wild and without cultivation. We estimate 4,264 taxa will have detailed descriptions once 
                   <em>Flora of Oregon</em> is completed.
                 </p>
                 <p>
                   The Oregon Vascular Plant Checklist presents 10,736 scientific names that are reflected throughout
-                  our website tools. These include accepted native and naturalized taxa and their synonyms, as well as
-                  non-naturalized (exotic), and sporadic taxa having a confirmed voucher that documents its occurrence
-                  in our state.
+                  our website tools. These include accepted native and naturalized taxa, their synonyms and misapplied names, as well as, hybrids, non-naturalized (exotic) and sporadic taxa having a confirmed voucher that documents its occurrence in our state.
                 </p>
                 <h2>What are confirmed vouchers?</h2>
-                <img
-                  className="vouchers"
-                  src={`${clientRoot}/pages/images/osc163340_delphinium_andersonii.jpg`}
-                  alt="Example of voucher for a specific taxon"
-                />
+                <figure className="voucher">
+                  <img
+                    className="vouchers"
+                    src={`${clientRoot}/pages/images/osc163340_delphinium_andersonii.jpg`}
+                    alt="Example of voucher for a specific taxon"
+                  />
+                  <figcaption>
+                    <div>The annotation above the original label establishes that this specimen of <em>Delphinium andersonii</em> was confirmed for OregonFlora by K.L. Chambers in 2000.</div>
+                  </figcaption>
+                </figure>
                 <p>
                   Herbarium specimens (vouchers) of Oregon collections give physical evidence that a taxon exists in
                   our state. If identified or reviewed by a botanist for OregonFlora, we call them “confirmed vouchers”.
