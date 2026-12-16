@@ -93,13 +93,6 @@ function addBasemaps(map) {
 		attribution: 'U.S. Department of the Interior | U.S. Geological Survey'
 	});
 
-	var USGS_Imagery = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}', {
-		displayRetina:true,
-		maxZoom: 16,
-		sort: 7,
-		attribution: 'U.S. Department of the Interior | U.S. Geological Survey',
-	});
-
 	var Esri_Topo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
 		sort: 6,
 		attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, FAO, NPS, NRCAN, GeoBase, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), and the GIS User Community',
@@ -110,7 +103,6 @@ function addBasemaps(map) {
 	map.mapLayer.layerControl.addBaseLayer(googleHybrid, "Google Satellite");
 	map.mapLayer.layerControl.addBaseLayer(googleStreets, "Google Streets");
 	map.mapLayer.layerControl.addBaseLayer(USGS_Topo, "USGS Topo");
-	map.mapLayer.layerControl.addBaseLayer(USGS_Imagery, "USGS Satellite");
 
 	// Rename existing layers
 	getLayerByName(map, "Terrain").name = "Google Terrain";
