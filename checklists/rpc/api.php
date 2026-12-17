@@ -81,7 +81,7 @@ function buildResult($params) {
       $vouchers = $checklistObj->getVouchers();
       foreach ($taxa as $rowArr){
         $rowArr['vouchers'] = ($vouchers && isset($vouchers[$rowArr['tid']]) ? $vouchers[$rowArr['tid']] : '');
-        $rowArr['checklistNotes'] = str_replace(',', ';', $rowArr['checklistNotes']); //can't change comma to semi-colon in Doctrine, so doing it here
+        $rowArr['checklistNotes'] = str_replace(',', ';', $rowArr['checklistNotes'] ?? ''); //can't change comma to semi-colon in Doctrine, so doing it here
 
         if (array_key_exists('image', $rowArr)) {
           $rowArr['thumbnail'] = $rowArr['image'];
