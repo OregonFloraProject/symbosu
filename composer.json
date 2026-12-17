@@ -1,5 +1,6 @@
 {
     "require": {
+        "capito/cap_php_server": "^3.0.1",
         "doctrine/orm": "2.7.3",
         "jumbojett/openid-connect-php": "^1.0",
         "pclzip/pclzip": "2.8.2",
