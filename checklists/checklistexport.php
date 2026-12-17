@@ -95,12 +95,7 @@ function exportChecklistToVendorCSV($checklist) {
 function exportChecklistToWord($checklist) {
 	global $SERVER_ROOT, $CLIENT_ROOT, $TEMP_DIR_ROOT;
 
-	/*
-	using composer because need newer version (PHP7-compatible?); 
-	this required a path fix to /vendor/phpoffice/phpword/bootstrap.php
-	*/
-	$bootstrap = $SERVER_ROOT.'/vendor/phpoffice/phpword/bootstrap.php';
-	require_once $bootstrap;
+	require_once $SERVER_ROOT.'/vendor/autoload.php';
 
 	$exportEngine = 'Word2007';
 	$exportExtension = 'docx';

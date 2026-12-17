@@ -6,12 +6,7 @@
 
 include_once('../config/symbini.php');
 include_once($serverRoot.'/classes/ChecklistManager.php');
-/*
-using composer because need newer version (PHP7-compatible?); 
-this required a path fix to /vendor/phpoffice/phpword/bootstrap.php
-*/
-#require_once $serverRoot.'/classes/PhpWord/Autoloader.php';
-require_once $serverRoot.'/vendor/phpoffice/phpword/bootstrap.php';
+require_once $serverRoot.'/vendor/autoload.php';
 header("Content-Type: text/html; charset=".$charset);
 ini_set('max_execution_time', 240); //240 seconds = 4 minutes
 
@@ -141,7 +136,7 @@ if($clValue){
 	}
 }
 if((isset($clArray["locality"]) || ($clValue && (isset($clArray["latcentroid"]) || isset($clArray["abstract"]))) || isset($clArray["notes"]))){
-	$locStr = str_replace('&quot;','"',$clArray["locality"]);
+	$locStr = str_replace('&quot;','"',$clArray["locality"] ?? '');
 	$locStr = str_replace('&apos;',"'",$locStr);
 	if($clValue && $clArray["latcentroid"]) $locStr .= " (".$clArray["latcentroid"].", ".$clArray["longcentroid"].")";
 	if($locStr){
