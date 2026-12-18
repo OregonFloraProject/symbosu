@@ -494,6 +494,10 @@ function parseVerbatimElevation(f) {
       min = extractArr[1];
     }
 
+    // Handle cases where min or max elevation is exactly zero
+    if(Array.isArray(extractArr) && extractArr[1] === '0') min = '0';
+    if(Array.isArray(extractArr) && extractArr.length > 2 & extractArr[2] === '0') max = '0';
+
     if (min) {
       f.minimumelevationinmeters.value = min;
       fieldChanged("minimumelevationinmeters");
