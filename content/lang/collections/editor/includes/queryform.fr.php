@@ -119,6 +119,7 @@ $LANG['DISPLAY_EDITOR'] = "Éditeur d'Affichage";
 $LANG['DISPLAY_TABLE'] = "Tableau d'Affichage";
 $LANG['DYNAMIC_TABLE'] = 'Afficher sous forme de tableau dynamique';
 $LANG['SORT_BY'] = 'Trier Par';
+$LANG['DATE_IDENTIFIED'] = 'Date d’identification';
 $LANG['DATE_LAST_MODIFIED'] = 'Date de Dernière Modification';
 $LANG['LOCATION_ID'] = 'Identifiant de Emplacement';
 $LANG['LOCALITY'] = 'Localité';

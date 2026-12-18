@@ -119,6 +119,7 @@ $LANG['DISPLAY_EDITOR'] = 'Desplegar Editor';
 $LANG['DISPLAY_TABLE'] = 'Desplegar Tabla';
 $LANG['DYNAMIC_TABLE'] = 'Desplegar tabla dynamica';
 $LANG['SORT_BY'] = 'Ordenar Por';
+$LANG['DATE_IDENTIFIED'] = 'Fecha de identificación';
 $LANG['DATE_LAST_MODIFIED'] = 'Fecha de Última Modificación';
 $LANG['LOCATION_ID'] = 'ID de Localidad';
 $LANG['LOCALITY'] = 'Localidad';
