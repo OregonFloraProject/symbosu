@@ -78,7 +78,10 @@ function cleanWindows($str) {
 }
 
 function cleanWindowsRecursive(&$str,$key) {
-	$str = mb_convert_encoding($str ?? '', "UTF-8", array("Windows-1252"));
+	$str = (string)($str ?? '');
+	if (!mb_check_encoding($str, 'UTF-8')) {
+		$str = mb_convert_encoding($str, 'UTF-8', 'Windows-1252');
+	}
 }
 function getGardenClid() {
 	return 54;
