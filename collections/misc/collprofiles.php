@@ -256,6 +256,13 @@ elseif(file_exists('../editor/includes/config/occurVarDefault.php')){
 			text-shadow: 0 1.25px 0 rgb(66, 66, 66);
 		}
 
+		#quicksearch-box h3 {
+			font-size: 1.15em;
+		}
+		#quicksearch-box h3 span {
+			white-space: nowrap;
+		}
+
 		@media (max-width: 1424px) {
 			#quicksearch-box {
 				width:100%;
