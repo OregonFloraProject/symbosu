@@ -53,7 +53,7 @@ function TaxonomicChecklist({ clientRoot }) {
       return;
     }
     const params = new URLSearchParams({ query: searchQuery });
-    fetch(`${clientRoot}/pages/rpc/taxonomic-checklist.php?${params.toString()}`)
+    fetch(`${clientRoot}/taxonomic-checklist/rpc/api.php?${params.toString()}`)
       .then((response) => {
         if (!response.ok) throw new Error('Search request failed.');
         return response.json();

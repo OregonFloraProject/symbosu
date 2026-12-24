@@ -1,9 +1,45 @@
 <?php
 include_once("../../config/symbini.php");
 include_once("$SERVER_ROOT/config/SymbosuEntityManager.php");
+include_once("$SERVER_ROOT/tools/apicache.php");
 
 const MIN_QUERY_LENGTH = 3;
 const MAX_QUERY_LENGTH = 100;
+const GENUS_RANK = 180;
+const ACCEPTED_GENUS_CACHE_KEY = "accepted-genus-list";
+
+function getAcceptedGenusListFromDB() {
+	$rows = SymbosuEntityManager::getEntityManager()
+		->createQueryBuilder()
+		->select("DISTINCT t.tid AS tid, t.sciname AS sciName")
+		->from("Taxa", "t")
+		->innerJoin("Taxaenumtree", "te", "WITH", "te.parenttid = t.tid")
+		->innerJoin("Taxstatus", "ts", "WITH", "ts.tid = te.tid")
+		->where("t.rankid = :genusRank")
+		->andWhere("te.taxauthid = :taxauthid")
+		->andWhere("ts.tidaccepted = ts.tid")
+		->setParameter("genusRank", GENUS_RANK)
+		->setParameter("taxauthid", 1)
+		->getQuery()
+		->getArrayResult();
+
+	return $rows;
+}
+
+function getAcceptedGenusList() {
+	$cachedJson = readFromCache(ACCEPTED_GENUS_CACHE_KEY);
+	if ($cachedJson !== false) {
+		$rows = json_decode($cachedJson, true);
+		if (is_array($rows)) {
+			return $rows;
+		}
+	}
+
+	$rows = getAcceptedGenusListFromDB();
+	writeToCache(ACCEPTED_GENUS_CACHE_KEY, json_encode($rows, JSON_INVALID_UTF8_SUBSTITUTE));
+
+	return $rows;
+}
 
 function getMatches($query, array $familyList) {
 	$matches = array("family" => array(), "genus" => array());
@@ -29,7 +65,7 @@ function getMatches($query, array $familyList) {
 			->andWhere($searchCondition)
 			->setParameter("taxauthid", 1)
 			// Rank genus is 180
-			->setParameter("genusRank", 180)
+			->setParameter("genusRank", GENUS_RANK)
 			// Checklist 1 belongs to OregonFlora Vascular Plants
 			->setParameter("checklistId", 1)
 			->setParameter("emptyFamily", "")
@@ -72,11 +108,17 @@ function getMatches($query, array $familyList) {
 		);
 	}
 
+	// Map accepted genus to array keys, then cache it
+	$acceptedGenusNames = array_flip(array_column(getAcceptedGenusList(), "sciName"));
+
 	foreach ($genusRows as $row) {
+		$genus = $row["genus"];
+		if (!isset($acceptedGenusNames[$row["genus"]])) {
+			$genus .= " (synonym)";
+		}
 		$matches["genus"][] = array(
-			"label" => $row["genus"] . " - " . $row["family"] . " (family)",
 			"family" => $row["family"],
-			"genus" => $row["genus"]
+			"genus" => $genus
 		);
 	}
 
