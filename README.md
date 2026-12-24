@@ -90,7 +90,7 @@ OregonFlora development differs in the following ways:
    - These changes have made some of the original Symbiota code unneeded, but it has been left in wherever possible
    for compatibility, as most code is not React/Doctrine based (yet).
 
-### To install:
+## To install:
 1. Follow the [Symbiota installation instructions](docs/INSTALL.md) 
 for Apache, PHP@7, and MariaDB/MySQL
 2. Install NodeJS
@@ -100,8 +100,10 @@ for Apache, PHP@7, and MariaDB/MySQL
 - Set up config.less to point at the current root directory. You can adjust the value in `js/react/src/less/config.less`
 4. In a development environment, you can set IS_DEV to true in `config/symbini.php` to generate Doctine's proxy classes automatically every time you make changes to the Doctrine-based PHP code.
 
-### To build the front end:
+## To build the front end:
 Build the React- and Less-based pages from the project root directory: `npm run build`
 
 For a development server that watches for changes in .js/.jsx/.less files and automatically rebuilds them: `npm run dev` from the project root directory.
 
+## To debug with Visual Studio Code
+You need to install PHP extension from DEVSENSE, and package `php-xdebug` installed.
