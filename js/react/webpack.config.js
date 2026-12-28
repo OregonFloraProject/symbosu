@@ -55,24 +55,12 @@ const reactConfig = {
       import: path.join(SRC_DIR, 'identify', 'identify.jsx'),
       dependOn: 'header',
     },
-    taxa: {
-      import: path.join(SRC_DIR, 'taxa', 'main.jsx'),
-      dependOn: 'header',
-    },
     'taxa-search': {
       import: path.join(SRC_DIR, 'taxa', 'search.jsx'),
       dependOn: 'header',
     },
-    'taxa-garden': {
-      import: path.join(SRC_DIR, 'taxa', 'taxa-garden.jsx'),
-      dependOn: 'header',
-    },
-    'taxa-rare': {
-      import: path.join(SRC_DIR, 'taxa', 'taxa-rare.jsx'),
-      dependOn: 'header',
-    },
-    'taxa-unified': {
-      import: path.join(SRC_DIR, 'taxa', 'main-unified.jsx'),
+    'taxa': {
+      import: path.join(SRC_DIR, 'taxa', 'main.jsx'),
       dependOn: 'header',
     },
     explore: {
