@@ -92,7 +92,10 @@ OregonFlora development differs in the following ways:
 
 ## To install:
 1. Follow the [Symbiota installation instructions](docs/INSTALL.md) 
-for Apache, PHP@7, and MariaDB/MySQL
+for Apache, PHP@7, and MariaDB/MySQL.
+  - Create an empty MySQL database.
+  - Fill in $SERVERS from `config/dbconnection.php` with that database so OregonFlora/Symbiota can connect to your database and initialize using `<SymbiotaServer>/admin/schemamanager.php`.
+  - Fill in $SERVER_ROOT from `config/symbini.php` so install scripts can run correctly.
 2. Install NodeJS
 3. Run the following in the project root directory: `npm install` or `npm i`. It will:
 - Install the PHP, frontend dependencies
