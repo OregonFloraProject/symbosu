@@ -42,7 +42,7 @@ const DROPDOWNS = {
     title: 'Publications',
     children: [
       { title: 'Flora of Oregon', href: '/pages/flora-of-oregon.php' },
-      { title: 'Taxonomic Checklist', href: '/taxonomic-checklist' },
+      { title: 'Taxonomic Checklist', href: '/taxonomic-checklist/index.php' },
       { title: 'Rare Plant Factsheets', href: '/pages/rare-plant-factsheets.php' },
       { title: 'Newsletters', href: '/newsletters/index.php' },
     ],
