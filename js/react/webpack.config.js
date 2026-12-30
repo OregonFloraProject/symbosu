@@ -63,6 +63,10 @@ const reactConfig = {
       import: path.join(SRC_DIR, 'taxa', 'main.jsx'),
       dependOn: 'header',
     },
+    'taxonomic-checklist': {
+      import: path.join(SRC_DIR, 'taxonomic-checklist', 'main.jsx'),
+      dependOn: 'header',
+    },
     explore: {
       import: path.join(SRC_DIR, 'explore', 'explore.jsx'),
       dependOn: 'header',
@@ -105,6 +109,7 @@ const lessConfig = {
     rare: path.join(SRC_DIR, 'less', 'rare.less'),
     taxa: path.join(SRC_DIR, 'less', 'taxa.less'),
     inventory: path.join(SRC_DIR, 'less', 'inventory.less'),
+    'taxonomic-checklist': path.join(SRC_DIR, 'less', 'taxonomic-checklist.less'),
   },
   output: {
     path: CSS_OUT_DIR,
