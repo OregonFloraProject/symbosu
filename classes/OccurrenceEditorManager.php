@@ -20,7 +20,7 @@ class OccurrenceEditorManager {
 
 	protected $occurrenceMap = array();
 	private $fieldArr = array();
-	private $sqlWhere;
+	private $sqlWhere = '';
 	private $otherCatNumIsNum = false;
 	private $qryArr = array();
 	private $crowdSourceMode = 0;
