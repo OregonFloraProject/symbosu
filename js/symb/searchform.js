@@ -250,19 +250,12 @@ function updateChip(e, isInitialConfig=false) {
     addChip(getDomainsSitesChips());
   }
 
-  const individualCollectionsChecked = Array.from(
-    document.querySelectorAll(`#search-form-colls input[name="db[]"]:checked:not(#all_collections)`)
-  );
-  const individualCollectionsCheckedIds = individualCollectionsChecked.map(coll => coll.value);
-
   const allPossibleSpecimenCollections = calculateAllPossibleCollectionsInScope("specimens_collections");
-  const didAllSpecimenCollectionGetSelected = contains(individualCollectionsCheckedIds, allPossibleSpecimenCollections);
+  const didAllSpecimenCollectionGetSelected = areAllCollectionsChecked("specimens_collections");
 
   const allPossibleObservationCollections = calculateAllPossibleCollectionsInScope("observations_collections");
-  const didAllObservationCollectionGetSelected = contains(individualCollectionsCheckedIds, allPossibleObservationCollections);
-
-  const allPossibleCollections = calculateAllPossibleCollectionsInScope("search-form-colls");
-  const didAllCollectionGetSelected = areSame(allPossibleCollections, individualCollectionsCheckedIds);
+  const didAllObservationCollectionGetSelected = areAllCollectionsChecked("observations_collections");
+  const didAllCollectionGetSelected = areAllCollectionsChecked("search-form-colls");
 
   // if any additional NEON colls are selected (except for "all"), then add chip
   const addCols = document.querySelectorAll(
@@ -285,18 +278,6 @@ function updateChip(e, isInitialConfig=false) {
     addChip(getCollsChips("ext-collections-list", "Some Ext NEON Colls"));
   }
   // then go through remaining inputs (exclude db and datasetid)
-  if(!isInitialConfig){
-    const isCollectionRelated = e?.currentTarget?.name === "db[]" || e?.currentTarget?.name?.startsWith("Specimens_") || e?.currentTarget?.name?.startsWith("Observations_") || e?.currentTarget?.id === "all_collections" || e?.currentTarget?.id === "all_specimen_collections" || e?.currentTarget?.id === "all_observation_collections";
-    if(isCollectionRelated){
-      const checkedCollections = calculateAllPossibleCollectionsInScope('search-form-colls', ':checked',true);
-      const updatedQueriedCollections = updateQueryListWithTypeCollections(checkedCollections);
-      checkTheCollectionsThatShouldBeChecked(updatedQueriedCollections);
-      updateCategoryCheckboxes();
-      closeAllCategories();
-      expandCategoriesWithSomeCheckedChildren();
-    }
-  }
-  
   if (!formInputs) {
     formInputs = document.querySelectorAll(".content input");
   }
@@ -827,13 +808,6 @@ function handleCategoryChunks(parentBoxCheckStatus, collectionType) {
   });
 }
 
-function areSame(arr1, arr2) {
-  if (arr1.length !== arr2.length) return false;
-  const sorted1 = [...arr1].sort();
-  const sorted2 = [...arr2].sort();
-  return sorted1.every((val, index) => val === sorted2[index]);
-};
-
 function contains(bigger, smaller) {
   if (bigger.length < smaller.length) return false;
   const sorted1 = [...bigger].sort();
@@ -918,11 +892,25 @@ function generateTargetInputElementsForCategory(callbackFn) {
 
 function updateCategoryCheckboxes() {
   generateTargetInputElementsForCategory((categoryPattern, targetInputElems) => {
-    const checkedChildren = Array.from(targetInputElems).filter(checkbox => checkbox.checked);
-      if (checkedChildren.length === targetInputElems.length) {
-        const targetCategoryInput = document.getElementById(categoryPattern);
-        targetCategoryInput.checked = true;
-      }
+    const targetCategoryInput = document.getElementById(categoryPattern);
+    targetCategoryInput.checked = Array.from(targetInputElems).every(checkbox => checkbox.checked);
+  });
+}
+
+function areAllCollectionsChecked(scope) {
+  const inputs = document.querySelectorAll(`#${scope} input[name="db[]"]:not(#all_collections)`);
+  return inputs.length > 0 && Array.from(inputs).every(input => input.checked);
+}
+
+function updateCollectionCheckboxes() {
+  updateCategoryCheckboxes();
+  [
+    ["all_collections", "search-form-colls"],
+    ["all_specimen_collections", "specimens_collections"],
+    ["all_observation_collections", "observations_collections"],
+  ].forEach(([checkboxId, scope]) => {
+    const checkbox = document.getElementById(checkboxId);
+    if (checkbox) checkbox.checked = areAllCollectionsChecked(scope);
   });
 }
 
@@ -1248,7 +1236,7 @@ function updateQueryListWithTypeCollections(queryList){
 function calculateAllPossibleCollectionsInScope(scope, modifier = '', shouldSplit=true) {
   return Array.from(document.querySelectorAll(`#${scope} input[name="db[]"]:not(#all_collections)${modifier}`)).map(input => {
     if(shouldSplit) {
-      return input.id.split("_")[1];
+      return input.value;
     } else{
       return input.id;
     }
@@ -1363,10 +1351,7 @@ function initializeFormInputs() {
     formInput.addEventListener("change", (e)=>{
       const isCollectionRelated = e?.currentTarget?.name === "db[]" || e?.currentTarget?.name?.startsWith("Specimens_") || e?.currentTarget?.name?.startsWith("Observations_") || e?.currentTarget?.id === "all_collections" || e?.currentTarget?.id === "all_specimen_collections" || e?.currentTarget?.id === "all_observation_collections";
       if(isCollectionRelated) {
-        const queriedCollections = Array.from(document.querySelectorAll(`#search-form-colls input[name="db[]"]:checked:not(#all_collections)`)).filter(elem=>elem.id.split("_")[1]!==undefined).map(elem=>elem.id.split("_")[1]);
-        const updatedQueriedCollections = updateQueryListWithTypeCollections(queriedCollections);
-        uncheckEverythingInCollections();
-        checkTheCollectionsThatShouldBeChecked(updatedQueriedCollections);
+        updateCollectionCheckboxes();
         closeAllCategories();
         expandCategoriesWithSomeCheckedChildren();
       }

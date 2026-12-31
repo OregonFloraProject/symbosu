@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Collection selection tests</title></head>
+<body>
+<div id="all_collections_parent_container" data-config='{"CURRENT_URL":"/collections/search/index.php"}'></div>
+<form id="fixture">
+  <div class="content" id="search-form-colls">
+    <input type="checkbox" id="all_collections" name="db[]" value="all"
+      onclick="toggleAllCheckboxes(document.getElementById('collections_container'), this.checked)">
+    <input type="checkbox" id="all_specimen_collections" name="all_specimen_collections"
+      onclick="toggleAllCheckboxes(document.getElementById('specimens_collections'), this.checked)">
+    <input type="checkbox" id="all_observation_collections" name="all_observation_collections"
+      onclick="toggleAllCheckboxes(document.getElementById('observations_collections'), this.checked)">
+    <div id="collections_container">
+      <div id="specimens_collections">
+        <fieldset id="Specimens_1_container">
+          <legend><input type="checkbox" id="Specimens_1" name="Specimens_1" data-category
+            onclick="toggleAllCheckboxes(document.getElementById('Specimens_1_container'), this.checked)"></legend>
+          <div id="Specimens_1_inputs" style="display:flex">
+            <input type="checkbox" id="Other_7" name="db[]" value="7">
+            <input type="checkbox" id="Other_8" name="db[]" value="8">
+          </div>
+        </fieldset>
+        <fieldset id="Specimens_5_container">
+          <legend><input type="checkbox" id="Specimens_5" name="Specimens_5" data-category
+            onclick="toggleAllCheckboxes(document.getElementById('Specimens_5_container'), this.checked)"></legend>
+          <div id="Specimens_5_inputs" style="display:flex">
+            <input type="checkbox" id="Oregon Herbarium_7" name="db[]" value="7">
+            <input type="checkbox" id="Oregon Herbarium_9" name="db[]" value="9">
+          </div>
+        </fieldset>
+      </div>
+      <div id="observations_collections">
+        <fieldset id="Observations_2_container">
+          <legend><input type="checkbox" id="Observations_2" name="Observations_2" data-category
+            onclick="toggleAllCheckboxes(document.getElementById('Observations_2_container'), this.checked)"></legend>
+          <div id="Observations_2_inputs" style="display:flex">
+            <input type="checkbox" id="Observations_10_copy" name="db[]" value="10">
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</form>
+<div id="criteria-panel"><div id="chips"></div></div>
+<pre id="result">Running</pre>
+<script>
+  window.$ = () => ({click() { return this; }});
+  function setSessionQueryStr() {}
+  function toggleAllCheckboxes(scope, checked) {
+    scope.querySelectorAll('input[type="checkbox"]').forEach(input => { input.checked = checked; });
+  }
+  function toggleCategory(id) {
+    const container = document.getElementById(id + "_inputs");
+    if (container) container.style.display = container.style.display === "none" ? "flex" : "none";
+  }
+</script>
+<script src="../js/symb/searchform.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const checked = id => document.getElementById(id).checked;
+    const click = id => document.getElementById(id).click();
+    const assert = (condition, message) => { if (!condition) throw new Error(message); };
+    try {
+      click("Specimens_5");
+      assert(checked("Oregon Herbarium_7") && checked("Oregon Herbarium_9"), "Category selection");
+      assert(!checked("Other_7") && !checked("Other_8"), "Selection stays in category");
+      click("Specimens_1");
+      assert(checked("all_specimen_collections") && !checked("all_collections"), "Specimen aggregate");
+      click("Specimens_5");
+      assert(!checked("Oregon Herbarium_7") && !checked("Oregon Herbarium_9"), "Category deselection");
+      assert(checked("Other_7") && checked("Other_8") && checked("Specimens_1"), "Deselection stays in category");
+      assert(!checked("all_specimen_collections"), "Partial specimen aggregate");
+      click("Other_8");
+      assert(checked("Other_7") && !checked("Specimens_1") && !checked("Oregon Herbarium_7"), "Individual selection");
+      click("all_specimen_collections");
+      assert(checked("Specimens_1") && checked("Specimens_5") && !checked("Observations_10_copy"), "Select all specimens");
+      click("all_collections");
+      assert(checked("all_collections") && checked("all_observation_collections"), "Select all collections");
+      click("Specimens_5");
+      assert(!checked("Oregon Herbarium_7") && checked("Other_7") && checked("Observations_10_copy"), "Deselect category from all");
+      assert(!checked("all_collections") && !checked("all_specimen_collections") && checked("all_observation_collections"), "Partial global aggregate");
+      const selected = new FormData(document.getElementById("fixture")).getAll("db[]");
+      assert(selected.includes("7") && selected.includes("10") && !selected.includes("9") && !selected.includes("all"), "Submitted collection IDs");
+      document.getElementById("result").textContent = "PASS";
+    } catch (error) {
+      document.getElementById("result").textContent = "FAIL: " + error.message;
+      throw error;
+    }
+  });
+</script>
+</body>
+</html>
